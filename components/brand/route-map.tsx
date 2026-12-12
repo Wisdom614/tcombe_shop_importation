@@ -1,71 +1,93 @@
 'use client';
 
-import { useId } from 'react';
 import { Plane } from './tsi-logo';
 
-export function RouteMap({ className = '' }: { className?: string }) {
-  const id = useId().replace(/:/g, '');
+export function RouteMap({
+  className = '',
+  ariaLabel = "Route d'importation de la Chine au Cameroun",
+}: {
+  className?: string;
+  ariaLabel?: string;
+}) {
   return (
     <svg
       viewBox="0 0 520 300"
       fill="none"
       role="img"
-      aria-label="Route d'importation de la Chine au Cameroun"
+      aria-label={ariaLabel}
       className={className}
     >
-      {/* latitude / longitude grid */}
-      {[70, 130, 190, 250].map((y) => (
-        <line key={y} x1="20" x2="500" y1={y} y2={y} stroke="#171717" strokeOpacity="0.06" />
+      {/* chart grid */}
+      {[76, 132, 188, 244].map((y) => (
+        <line key={y} x1="24" x2="496" y1={y} y2={y} stroke="#171717" strokeOpacity="0.05" />
       ))}
-      {[110, 200, 290, 380, 470].map((x) => (
-        <line key={x} y1="20" y2="280" x1={x} x2={x} stroke="#171717" strokeOpacity="0.06" />
+      {[116, 200, 284, 368, 452].map((x) => (
+        <line key={x} y1="22" y2="278" x1={x} x2={x} stroke="#171717" strokeOpacity="0.05" />
       ))}
 
       {/* main curved dotted route */}
       <path
-        id={`${id}-route`}
-        d="M70 88 C 150 40, 300 30, 360 110 S 470 230, 430 258"
+        d="M78 96 C 160 44, 296 34, 356 116 C 396 170, 424 216, 442 246"
         stroke="#16834A"
         strokeWidth="2.4"
         strokeLinecap="round"
         className="route-dash"
       />
 
-      {/* origin marker: Guangzhou */}
-      <circle cx="70" cy="88" r="7" fill="#D63B35" />
-      <circle cx="70" cy="88" r="13" stroke="#D63B35" strokeWidth="1.4" fill="none" opacity="0.4" />
-      <text x="70" y="62" textAnchor="middle" fill="#171717" style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '1.5px' }}>
-        CHINE
-      </text>
-      <text x="70" y="76" textAnchor="middle" fill="#171717" opacity="0.6" style={{ fontSize: '9px', letterSpacing: '1px' }}>
-        GUANGZHOU
-      </text>
+      {/* origin: China / Guangzhou */}
+      <g>
+        <circle cx="78" cy="96" r="16" stroke="#D63B35" strokeWidth="1.2" fill="none" opacity="0.35" />
+        <circle cx="78" cy="96" r="6.5" fill="#D63B35" />
+        <circle cx="78" cy="96" r="2.2" fill="#F7F6F2" />
+        <text x="78" y="52" textAnchor="middle" fill="#171717" style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '2px' }}>
+          CHINE
+        </text>
+        <text x="78" y="67" textAnchor="middle" fill="#171717" opacity="0.55" style={{ fontSize: '9px', letterSpacing: '1.6px' }}>
+          GUANGZHOU
+        </text>
+        <line x1="78" y1="74" x2="78" y2="84" stroke="#171717" strokeOpacity="0.3" strokeWidth="1" />
+      </g>
 
-      {/* destination marker: Yaoundé */}
-      <circle cx="430" cy="258" r="7" fill="#16834A" />
-      <circle cx="430" cy="258" r="13" stroke="#16834A" strokeWidth="1.4" fill="none" opacity="0.4" />
-      <text x="430" y="240" textAnchor="middle" fill="#171717" style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '1.5px' }}>
-        CAMEROUN
-      </text>
-      <text x="430" y="254" textAnchor="middle" fill="#171717" opacity="0.6" style={{ fontSize: '9px', letterSpacing: '1px' }}>
-        YAOUNDÉ
-      </text>
+      {/* transit stop */}
+      <g>
+        <circle cx="302" cy="52" r="4.5" fill="#D5AA42" stroke="#F7F6F2" strokeWidth="1.4" />
+        <text x="302" y="34" textAnchor="middle" fill="#171717" opacity="0.6" style={{ fontSize: '8.5px', letterSpacing: '2px' }}>
+          TRANSIT
+        </text>
+        <line x1="302" y1="40" x2="302" y2="45" stroke="#171717" strokeOpacity="0.3" strokeWidth="1" />
+      </g>
 
-      {/* midway stop dot */}
-      <circle cx="300" cy="55" r="4" fill="#D5AA42" />
-      <text x="300" y="40" textAnchor="middle" fill="#171717" opacity="0.55" style={{ fontSize: '8.5px', letterSpacing: '1.4px' }}>
-        TRANSIT
-      </text>
+      {/* destination: Cameroon / Yaoundé */}
+      <g>
+        <circle cx="442" cy="246" r="16" stroke="#16834A" strokeWidth="1.2" fill="none" opacity="0.35" />
+        <circle cx="442" cy="246" r="6.5" fill="#16834A" />
+        <circle cx="442" cy="246" r="2.2" fill="#F7F6F2" />
+        <text x="442" y="222" textAnchor="middle" fill="#171717" style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '2px' }}>
+          CAMEROUN
+        </text>
+        <text x="442" y="237" textAnchor="middle" fill="#171717" opacity="0.55" style={{ fontSize: '9px', letterSpacing: '1.6px' }}>
+          YAOUNDÉ
+        </text>
+      </g>
 
       {/* plane riding the route */}
       <g className="plane-float">
-        <g transform="translate(196 52) rotate(18)">
-          <Plane size={40} />
+        <g transform="translate(186 56) rotate(16)">
+          <Plane size={38} />
         </g>
       </g>
 
-      {/* coordinates annotations */}
-      <text x="24" y="272" fill="#171717" opacity="0.45" style={{ fontSize: '8px', letterSpacing: '2px' }}>
+      {/* small compass rose for chart authenticity */}
+      <g opacity="0.5" transform="translate(478 44)">
+        <circle r="12" stroke="#171717" strokeWidth="1" fill="none" />
+        <path d="M0 -9 L2.5 0 L0 9 L-2.5 0 Z" fill="#171717" />
+        <text y="-16" textAnchor="middle" fill="#171717" style={{ fontSize: '7px', letterSpacing: '1px' }}>
+          N
+        </text>
+      </g>
+
+      {/* coordinates annotation, anchored bottom-left inside chart */}
+      <text x="24" y="270" fill="#171717" opacity="0.4" style={{ fontSize: '8px', letterSpacing: '1.8px' }}>
         23.13° N — 113.26° E → 3.87° N — 11.52° E
       </text>
     </svg>

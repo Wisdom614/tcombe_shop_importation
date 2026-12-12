@@ -27,6 +27,13 @@ export const fr: Dictionary = {
     routeFrom: 'Guangzhou',
     routeTo: 'Yaoundé',
     note: 'Précommande → devis → acompte → livraison',
+    shippedLabel: 'Expédié vers',
+    destination: 'Yaoundé, Cameroun',
+    inFlight: 'En vol',
+    mediaMainAlt: 'Smartphone premium en présentation soignée, sélection électronique TSI',
+    mediaSecondaryAlt: 'Casque audio et ordinateur portable, gamme d\u2019accessoires importés par TSI',
+    mediaSecondaryTag: 'Audio · Informatique',
+    routeAria: 'Route d\u2019importation aérienne de Guangzhou (Chine) à Yaoundé (Cameroun)',
   },
   strip: {
     items: [

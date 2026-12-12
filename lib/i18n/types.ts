@@ -45,6 +45,13 @@ export type Dictionary = {
     routeFrom: string;
     routeTo: string;
     note: string;
+    shippedLabel: string;
+    destination: string;
+    inFlight: string;
+    mediaMainAlt: string;
+    mediaSecondaryAlt: string;
+    mediaSecondaryTag: string;
+    routeAria: string;
   };
   strip: { items: string[] };
   categories: {

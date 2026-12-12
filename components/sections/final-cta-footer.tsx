@@ -11,7 +11,7 @@ export function FinalCta() {
   const { t } = useLanguage();
   return (
     <section className="relative overflow-hidden bg-charcoal py-20 md:py-28">
-      <div className="pointer-events-none absolute inset-0 opacity-[0.14]">
+      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.14]">
         <RouteMap className="h-full w-full object-cover" />
       </div>
       <div className="relative mx-auto max-w-4xl px-5 md:px-8 text-center">
