@@ -1,0 +1,126 @@
+export type Lang = 'fr' | 'en';
+
+export type Product = {
+  id: string;
+  brand: string;
+  model: string;
+  image: string;
+  alt: { fr: string; en: string };
+  price: string;
+  onQuote: boolean;
+  tag: 'new' | 'hot' | null;
+};
+
+export type Category = {
+  id: string;
+  href: string;
+  name: { fr: string; en: string };
+  description: { fr: string; en: string };
+  image: string;
+  alt: { fr: string; en: string };
+};
+
+export type NavItem = { href: string; label: string };
+
+export type FaqItem = { question: string; answer: string };
+
+export type Dictionary = {
+  locale: Lang;
+  htmlLang: string;
+  nav: {
+    items: NavItem[];
+    cta: string;
+    menu: string;
+    close: string;
+  };
+  hero: {
+    kicker: string;
+    titleTop: string;
+    titleBottom: string;
+    lead: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
+    stamp: string;
+    planeLabel: string;
+    routeFrom: string;
+    routeTo: string;
+    note: string;
+  };
+  strip: { items: string[] };
+  categories: {
+    index: string;
+    title: string;
+    items: Category[];
+  };
+  products: {
+    index: string;
+    title: string;
+    lead: string;
+    onQuote: string;
+    preorder: string;
+    preorderTag: string;
+    hotTag: string;
+    newTag: string;
+    view: string;
+    items: Product[];
+  };
+  sourcing: {
+    kicker: string;
+    title: string;
+    lead: string;
+    cta: string;
+    hint: string;
+    stamps: string[];
+  };
+  steps: {
+    index: string;
+    title: string;
+    lead: string;
+    depositNote: string;
+    items: {
+      num: string;
+      title: string;
+      text: string;
+    }[];
+  };
+  why: {
+    index: string;
+    title: string;
+    items: { title: string; text: string }[];
+  };
+  faq: {
+    index: string;
+    title: string;
+    items: FaqItem[];
+  };
+  finalCta: {
+    title: string;
+    lead: string;
+    button: string;
+  };
+  footer: {
+    tagline: string;
+    navTitle: string;
+    contactTitle: string;
+    langTitle: string;
+    location: string;
+    socials: { label: string; href: string }[];
+    rights: string;
+    backToTop: string;
+  };
+  enquiry: {
+    title: string;
+    lead: string;
+    steps: string[];
+    close: string;
+    whatsapp: string;
+  };
+  productDialog: {
+    preorder: string;
+    onQuote: string;
+    close: string;
+    note: string;
+    lead: string;
+    pricePlaceholder: string;
+  };
+};

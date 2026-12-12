@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 20% 96%;
+    --foreground: 0 0% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+    --primary: 152 73% 30%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 14% 90%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 40 17% 91%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 42 62% 55%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 2 65% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 10% 84%;
+    --input: 40 10% 84%;
+    --ring: 152 73% 30%;
+    --radius: 2px;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #16834a;
+    color: #f7f6f2;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display), Georgia, serif;
+  }
+  .font-tech {
+    font-family: var(--font-tech), ui-monospace, monospace;
+  }
+  .text-outline {
+    -webkit-text-stroke: 1.5px #171717;
+    color: transparent;
+  }
+  .text-outline-paper {
+    -webkit-text-stroke: 1.5px #f7f6f2;
+    color: transparent;
+  }
+}
+
+.route-dash {
+  stroke-dasharray: 6 8;
+  animation: route-flow 1.6s linear infinite;
+}
+.route-dash-slow {
+  stroke-dasharray: 4 7;
+  animation: route-flow 3s linear infinite;
+}
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.plane-float {
+  animation: plane-float 6s ease-in-out infinite;
+}
+@keyframes plane-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-2deg);
+  }
+}
+
+@keyframes stamp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.stamp-spin {
+  animation: stamp-spin 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .route-dash,
+  .route-dash-slow,
+  .plane-float,
+  .stamp-spin {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
