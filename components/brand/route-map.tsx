@@ -42,7 +42,7 @@ export function RouteMap({
         <text x="78" y="52" textAnchor="middle" fill="#171717" style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '2px' }}>
           CHINE
         </text>
-        <text x="78" y="67" textAnchor="middle" fill="#171717" opacity="0.55" style={{ fontSize: '9px', letterSpacing: '1.6px' }}>
+        <text x="78" y="67" textAnchor="middle" fill="#171717" opacity="0.78" style={{ fontSize: '9px', fontWeight: 600, letterSpacing: '1.6px' }}>
           GUANGZHOU
         </text>
         <line x1="78" y1="74" x2="78" y2="84" stroke="#171717" strokeOpacity="0.3" strokeWidth="1" />
@@ -51,7 +51,7 @@ export function RouteMap({
       {/* transit stop */}
       <g>
         <circle cx="302" cy="52" r="4.5" fill="#D5AA42" stroke="#F7F6F2" strokeWidth="1.4" />
-        <text x="302" y="34" textAnchor="middle" fill="#171717" opacity="0.6" style={{ fontSize: '8.5px', letterSpacing: '2px' }}>
+        <text x="302" y="34" textAnchor="middle" fill="#171717" opacity="0.8" style={{ fontSize: '8.5px', fontWeight: 600, letterSpacing: '2px' }}>
           TRANSIT
         </text>
         <line x1="302" y1="40" x2="302" y2="45" stroke="#171717" strokeOpacity="0.3" strokeWidth="1" />
@@ -65,7 +65,7 @@ export function RouteMap({
         <text x="442" y="222" textAnchor="middle" fill="#171717" style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '2px' }}>
           CAMEROUN
         </text>
-        <text x="442" y="237" textAnchor="middle" fill="#171717" opacity="0.55" style={{ fontSize: '9px', letterSpacing: '1.6px' }}>
+        <text x="442" y="237" textAnchor="middle" fill="#171717" opacity="0.78" style={{ fontSize: '9px', fontWeight: 600, letterSpacing: '1.6px' }}>
           YAOUNDÉ
         </text>
       </g>
@@ -87,7 +87,7 @@ export function RouteMap({
       </g>
 
       {/* coordinates annotation, anchored bottom-left inside chart */}
-      <text x="24" y="270" fill="#171717" opacity="0.4" style={{ fontSize: '8px', letterSpacing: '1.8px' }}>
+      <text x="24" y="270" fill="#171717" opacity="0.65" style={{ fontSize: '8px', letterSpacing: '1.8px' }}>
         23.13° N — 113.26° E → 3.87° N — 11.52° E
       </text>
     </svg>

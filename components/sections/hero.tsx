@@ -84,69 +84,83 @@ export function Hero() {
             <Reveal delay={140} className="relative">
               <div className="relative lg:pl-10 lg:pr-2">
                 {/* main product photo */}
-                <div className="relative w-full lg:w-[72%] rotate-[-1.5deg]">
-                  <div className="group overflow-hidden border-2 border-charcoal bg-charcoal shadow-[10px_10px_0_0_#171717]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={HERO_IMAGE_MAIN}
-                      alt={t.hero.mediaMainAlt}
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                      loading="eager"
-                    />
-                  </div>
-
-                  {/* secondary photo: other electronics ranges */}
-                  <div className="absolute -bottom-12 right-0 sm:-right-2 lg:-right-6 w-[46%] sm:w-[42%] lg:w-[38%] rotate-[2.5deg]">
-                    <div className="group overflow-hidden border-2 border-charcoal bg-charcoal shadow-[6px_6px_0_0_#D5AA42]">
+                <figure className="relative w-full lg:w-[68%] rotate-[-1.2deg]">
+                  <div className="border-2 border-charcoal bg-paper shadow-[10px_10px_0_0_#171717]">
+                    <figcaption className="border-b-2 border-charcoal bg-paper px-3.5 py-2.5 pr-20 sm:pr-24 text-[11px] sm:text-xs font-semibold leading-snug text-charcoal">
+                      {t.hero.mediaMainAlt}
+                    </figcaption>
+                    <div className="group overflow-hidden bg-charcoal">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={HERO_IMAGE_SECONDARY}
-                        alt={t.hero.mediaSecondaryAlt}
-                        className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
-                        loading="lazy"
+                        src={HERO_IMAGE_MAIN}
+                        alt={t.hero.mediaMainAlt}
+                        className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        loading="eager"
                       />
                     </div>
-                    <span className="absolute -top-3 left-3 bg-tsi-gold px-2 py-0.5 font-tech text-[9px] font-bold tracking-label uppercase text-charcoal border-2 border-charcoal">
-                      {t.hero.mediaSecondaryTag}
-                    </span>
                   </div>
 
                   {/* hand-drawn shipping label */}
-                  <div className="absolute -bottom-5 -left-3 sm:-left-6 rotate-[-3deg] bg-paper border-2 border-charcoal px-4 py-2 shadow-[5px_5px_0_0_#171717]">
-                    <p className="font-tech text-[9px] tracking-label uppercase text-charcoal-muted">
+                  <div className="absolute -bottom-6 left-2 sm:-left-5 z-30 rotate-[-2.5deg] bg-paper border-2 border-charcoal px-4 py-2.5 shadow-[5px_5px_0_0_#171717]">
+                    <p className="font-tech text-[10px] font-bold tracking-label uppercase text-tsi-green">
                       {t.hero.shippedLabel}
                     </p>
-                    <p className="font-display text-sm font-bold text-charcoal">
+                    <p className="font-display text-sm sm:text-[15px] font-extrabold text-charcoal">
                       {t.hero.destination}
                     </p>
                   </div>
 
                   {/* gold seal */}
-                  <div className="absolute -top-8 -right-3 md:-right-8">
-                    <TsiStamp text={t.hero.stamp} size={104} />
+                  <div className="absolute -top-8 -right-1 sm:-top-9 sm:-right-8 z-30 rounded-full bg-paper border-2 border-charcoal p-1 shadow-[4px_4px_0_0_#D5AA42]">
+                    <TsiStamp
+                      text={t.hero.stamp}
+                      size={112}
+                      className="h-[96px] w-[96px] sm:h-[116px] sm:w-[116px]"
+                    />
                   </div>
-                </div>
+                </figure>
+
+                {/* secondary photo: other electronics ranges */}
+                <figure className="relative mt-12 ml-auto w-[92%] sm:w-[72%] lg:absolute lg:top-[112px] lg:right-0 lg:mt-0 lg:w-[44%] z-20 rotate-[1.8deg]">
+                  <div className="border-2 border-charcoal bg-paper shadow-[6px_6px_0_0_#D5AA42]">
+                    <div className="border-b-2 border-charcoal bg-tsi-gold px-3 py-1.5 font-tech text-[10px] font-bold tracking-label uppercase text-charcoal">
+                      {t.hero.mediaSecondaryTag}
+                    </div>
+                    <div className="group overflow-hidden bg-charcoal">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={HERO_IMAGE_SECONDARY}
+                        alt={t.hero.mediaSecondaryAlt}
+                        className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                        loading="lazy"
+                      />
+                    </div>
+                    <figcaption className="border-t-2 border-charcoal bg-paper px-3 py-2 text-[11px] font-semibold leading-snug text-charcoal">
+                      {t.hero.mediaSecondaryAlt}
+                    </figcaption>
+                  </div>
+                </figure>
 
                 {/* route map card overlapping bottom right */}
-                <div className="relative mt-20 lg:-mt-4 ml-auto w-full sm:w-[86%] lg:w-[68%] rotate-[1.6deg] bg-paper border-2 border-charcoal shadow-[8px_8px_0_0_#16834A]">
+                <div className="relative mt-8 lg:mt-14 ml-auto w-full sm:w-[88%] lg:w-[72%] rotate-[1.2deg] z-10 bg-paper border-2 border-charcoal shadow-[8px_8px_0_0_#16834A]">
                   <div className="flex items-center justify-between border-b-2 border-charcoal px-4 py-2">
-                    <span className="font-tech text-[9px] md:text-[10px] tracking-label uppercase text-charcoal-muted">
+                    <span className="font-tech text-[10px] font-semibold tracking-label uppercase text-charcoal/80">
                       {t.hero.planeLabel}
                     </span>
-                    <span className="font-tech text-[9px] tracking-label uppercase text-tsi-red font-bold">
+                    <span className="font-tech text-[10px] tracking-label uppercase text-tsi-red font-bold">
                       {t.hero.inFlight}
                     </span>
                   </div>
                   <RouteMap ariaLabel={t.hero.routeAria} className="w-full h-auto" />
                   <div className="flex items-center justify-between gap-3 border-t-2 border-charcoal px-4 py-2">
-                    <span className="font-tech text-[9px] tracking-label uppercase text-charcoal-muted">
+                    <span className="font-tech text-[10px] font-medium tracking-label uppercase text-charcoal/80">
                       {t.hero.note}
                     </span>
                     <Package className="h-4 w-4 shrink-0 text-charcoal/70" aria-hidden />
                   </div>
                 </div>
 
-                <SquiggleArrow className="absolute -left-3 top-1/2 hidden xl:block" />
+                <SquiggleArrow className="pointer-events-none absolute bottom-20 -left-3 hidden xl:block" />
               </div>
             </Reveal>
           </div>

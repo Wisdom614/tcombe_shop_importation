@@ -92,7 +92,7 @@ export function TsiStamp({
     <svg
       width={size}
       height={size}
-      viewBox="0 0 120 120"
+      viewBox="0 0 140 140"
       fill="none"
       role="presentation"
       className={`${className} stamp-spin`}
@@ -100,23 +100,24 @@ export function TsiStamp({
       <defs>
         <path
           id={`${id}-circ`}
-          d="M 60,60 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"
+          d="M 70,70 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0"
         />
       </defs>
       <circle
-        cx="60"
-        cy="60"
-        r="56"
+        cx="70"
+        cy="70"
+        r="64"
         stroke={color}
-        strokeWidth="1.4"
+        strokeWidth="1.6"
         strokeDasharray="3 5"
-        opacity="0.7"
+        opacity="0.9"
       />
-      <circle cx="60" cy="60" r="27" stroke={color} strokeWidth="1.4" opacity="0.5" />
-      <text fill={color} style={{ fontSize: '10.5px', letterSpacing: '2.8px', fontWeight: 600 }}>
+      <circle cx="70" cy="70" r="32" stroke={color} strokeWidth="1.5" opacity="0.75" />
+      <text fill={color} style={{ fontSize: '9.3px', letterSpacing: '1.65px', fontWeight: 700 }}>
         <textPath href={`#${id}-circ`}>{text}</textPath>
       </text>
       <path
+        transform="translate(10 10)"
         d="M47 66 c4-8 9-12 13-13 -3 4-4 7-3 9 3-4 7-6 11-6 -4 3-6 6-6 9"
         stroke="#D63B35"
         strokeWidth="2"
