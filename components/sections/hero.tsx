@@ -6,11 +6,6 @@ import { RouteMap, SquiggleArrow } from '@/components/brand/route-map';
 import { Reveal } from '@/components/ui/reveal';
 import { useLanguage } from '@/lib/i18n/language-provider';
 
-const HERO_IMAGE_MAIN =
-  'https://images.pexels.com/photos/14168781/pexels-photo-14168781.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2';
-const HERO_IMAGE_SECONDARY =
-  'https://images.pexels.com/photos/3825517/pexels-photo-3825517.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2';
-
 const focusRing =
   'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tsi-green';
 
@@ -18,7 +13,7 @@ export function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section id="accueil" className="relative overflow-hidden pt-24 md:pt-32 pb-12 md:pb-20">
+    <section id="accueil" className="relative overflow-hidden pt-24 md:pt-28 pb-10 md:pb-16">
       {/* faint oversized background typography */}
       <span
         aria-hidden
@@ -79,71 +74,21 @@ export function Hero() {
             </Reveal>
           </div>
 
-          {/* composition — right column collage */}
+          {/* composition — China → Cameroon route map & pivoting stamp */}
           <div className="lg:col-span-7 relative">
             <Reveal delay={140} className="relative">
-              <div className="relative lg:pl-10 lg:pr-2">
-                {/* main product photo */}
-                <figure className="relative w-full lg:w-[68%] rotate-[-1.2deg]">
-                  <div className="border-2 border-charcoal bg-paper shadow-[10px_10px_0_0_#171717]">
-                    <figcaption className="border-b-2 border-charcoal bg-paper px-3.5 py-2.5 pr-20 sm:pr-24 text-[11px] sm:text-xs font-semibold leading-snug text-charcoal">
-                      {t.hero.mediaMainAlt}
-                    </figcaption>
-                    <div className="group overflow-hidden bg-charcoal">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={HERO_IMAGE_MAIN}
-                        alt={t.hero.mediaMainAlt}
-                        className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                        loading="eager"
-                      />
-                    </div>
-                  </div>
-
-                  {/* hand-drawn shipping label */}
-                  <div className="absolute -bottom-6 left-2 sm:-left-5 z-30 rotate-[-2.5deg] bg-paper border-2 border-charcoal px-4 py-2.5 shadow-[5px_5px_0_0_#171717]">
-                    <p className="font-tech text-[10px] font-bold tracking-label uppercase text-tsi-green">
-                      {t.hero.shippedLabel}
-                    </p>
-                    <p className="font-display text-sm sm:text-[15px] font-extrabold text-charcoal">
-                      {t.hero.destination}
-                    </p>
-                  </div>
-
-                  {/* gold seal */}
-                  <div className="absolute -top-8 -right-1 sm:-top-9 sm:-right-8 z-30 rounded-full bg-paper border-2 border-charcoal p-1 shadow-[4px_4px_0_0_#D5AA42]">
+              <div className="relative pt-10 sm:pt-14 lg:pl-8 lg:pr-4">
+                <div className="relative mx-auto lg:ml-auto lg:mr-0 w-full max-w-[580px] rotate-[1deg] bg-paper border-2 border-charcoal shadow-[10px_10px_0_0_#16834A]">
+                  {/* pivoting circular ring stamp */}
+                  <div className="absolute -top-12 -right-1 sm:-top-16 sm:-right-6 z-20 rounded-full bg-paper border-2 border-charcoal p-1 shadow-[4px_4px_0_0_#D5AA42]">
                     <TsiStamp
                       text={t.hero.stamp}
                       size={112}
-                      className="h-[96px] w-[96px] sm:h-[116px] sm:w-[116px]"
+                      className="h-[92px] w-[92px] sm:h-[116px] sm:w-[116px]"
                     />
                   </div>
-                </figure>
 
-                {/* secondary photo: other electronics ranges */}
-                <figure className="relative mt-12 ml-auto w-[92%] sm:w-[72%] lg:absolute lg:top-[112px] lg:right-0 lg:mt-0 lg:w-[44%] z-20 rotate-[1.8deg]">
-                  <div className="border-2 border-charcoal bg-paper shadow-[6px_6px_0_0_#D5AA42]">
-                    <div className="border-b-2 border-charcoal bg-tsi-gold px-3 py-1.5 font-tech text-[10px] font-bold tracking-label uppercase text-charcoal">
-                      {t.hero.mediaSecondaryTag}
-                    </div>
-                    <div className="group overflow-hidden bg-charcoal">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={HERO_IMAGE_SECONDARY}
-                        alt={t.hero.mediaSecondaryAlt}
-                        className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
-                        loading="lazy"
-                      />
-                    </div>
-                    <figcaption className="border-t-2 border-charcoal bg-paper px-3 py-2 text-[11px] font-semibold leading-snug text-charcoal">
-                      {t.hero.mediaSecondaryAlt}
-                    </figcaption>
-                  </div>
-                </figure>
-
-                {/* route map card overlapping bottom right */}
-                <div className="relative mt-8 lg:mt-14 ml-auto w-full sm:w-[88%] lg:w-[72%] rotate-[1.2deg] z-10 bg-paper border-2 border-charcoal shadow-[8px_8px_0_0_#16834A]">
-                  <div className="flex items-center justify-between border-b-2 border-charcoal px-4 py-2">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b-2 border-charcoal px-4 py-2.5 pr-24 sm:pr-28">
                     <span className="font-tech text-[10px] font-semibold tracking-label uppercase text-charcoal/80">
                       {t.hero.planeLabel}
                     </span>
@@ -152,7 +97,7 @@ export function Hero() {
                     </span>
                   </div>
                   <RouteMap ariaLabel={t.hero.routeAria} className="w-full h-auto" />
-                  <div className="flex items-center justify-between gap-3 border-t-2 border-charcoal px-4 py-2">
+                  <div className="flex items-center justify-between gap-3 border-t-2 border-charcoal px-4 py-2.5">
                     <span className="font-tech text-[10px] font-medium tracking-label uppercase text-charcoal/80">
                       {t.hero.note}
                     </span>
@@ -160,7 +105,7 @@ export function Hero() {
                   </div>
                 </div>
 
-                <SquiggleArrow className="pointer-events-none absolute bottom-20 -left-3 hidden xl:block" />
+                <SquiggleArrow className="pointer-events-none absolute bottom-8 -left-4 hidden xl:block" />
               </div>
             </Reveal>
           </div>
