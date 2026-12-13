@@ -17,13 +17,12 @@ export function LanguageSwitcher({ tone = 'dark' }: { tone?: 'dark' | 'light' })
         type="button"
         onClick={() => setLang(target)}
         aria-pressed={active}
-        className={`px-2.5 py-1 font-tech text-[11px] tracking-label uppercase transition-colors duration-200 ${
-          active
-            ? 'bg-tsi-green text-white'
-            : tone === 'dark'
-              ? 'text-charcoal/70 hover:text-charcoal'
-              : 'text-paper/70 hover:text-paper'
-        }`}
+        className={`px-2.5 py-1 font-tech text-[11px] tracking-label uppercase transition-colors duration-200 ${active
+          ? 'bg-tsi-green text-white'
+          : tone === 'dark'
+            ? 'text-charcoal/70 hover:text-charcoal'
+            : 'text-paper/70 hover:text-paper'
+          }`}
       >
         {label}
       </button>
@@ -32,7 +31,7 @@ export function LanguageSwitcher({ tone = 'dark' }: { tone?: 'dark' | 'light' })
 
   return (
     <div
-      className={`flex items-center overflow-hidden rounded-full border ${base}`}
+      className={`inline-flex items-center overflow-hidden rounded-full border ${base}`}
       role="group"
       aria-label="Language switcher"
     >
