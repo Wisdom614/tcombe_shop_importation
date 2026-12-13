@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { ArrowRight, MessageCircle, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, MessageCircle, Search, X } from 'lucide-react';
 import { SectionHeader } from '@/components/ui/section-header';
 import { Reveal } from '@/components/ui/reveal';
 import { useLanguage } from '@/lib/i18n/language-provider';
@@ -216,6 +216,22 @@ function ProductDialog({
 export function FeaturedProducts() {
   const { t } = useLanguage();
   const [selected, setSelected] = useState<Product | null>(null);
+  const [query, setQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'all' | Product['status']>('all');
+  const [categoryFilter, setCategoryFilter] = useState('all');
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredProducts = useMemo(
+    () =>
+      t.products.items.filter((product) => {
+        const matchesQuery = `${product.brand} ${product.model}`.toLowerCase().includes(normalizedQuery);
+        const matchesStatus = statusFilter === 'all' || product.status === statusFilter;
+        const matchesCategory = categoryFilter === 'all' || product.category === categoryFilter;
+        return matchesQuery && matchesStatus && matchesCategory;
+      }),
+    [categoryFilter, normalizedQuery, statusFilter, t.products.items]
+  );
+  const categoryLabel = (id: string) =>
+    t.categories.items.find((category) => category.id === id)?.name[t.locale] ?? id;
 
   return (
     <section className="relative bg-charcoal py-20 md:py-28 overflow-hidden">
@@ -234,11 +250,84 @@ export function FeaturedProducts() {
             tone="light"
           />
         </Reveal>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {t.products.items.map((p, i) => (
-            <ProductCard key={p.id} product={p} onOpen={setSelected} delay={(i % 3) * 80} />
-          ))}
+
+        <div className="mb-8 border-y border-paper/15 py-4">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <label className="flex min-w-0 items-center gap-3 border-b border-paper/30 pb-2 lg:w-80 lg:border-b-0 lg:pb-0">
+              <Search className="h-4 w-4 shrink-0 text-tsi-gold" aria-hidden />
+              <span className="sr-only">{t.products.searchPlaceholder}</span>
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={t.products.searchPlaceholder}
+                className="w-full bg-transparent font-tech text-xs tracking-wide text-paper placeholder:text-paper/50 outline-none"
+              />
+              {query ? (
+                <button type="button" onClick={() => setQuery('')} aria-label={t.products.clearFilters}>
+                  <X className="h-4 w-4 text-paper/70" />
+                </button>
+              ) : null}
+            </label>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="mr-1 font-tech text-[10px] uppercase tracking-label text-paper/50">{t.products.filterStatus}</span>
+              {(['all', 'available', 'preorder'] as const).map((status) => (
+                <button
+                  key={status}
+                  type="button"
+                  onClick={() => setStatusFilter(status)}
+                  aria-pressed={statusFilter === status}
+                  className={`rounded-full border px-3 py-1.5 font-tech text-[10px] uppercase tracking-label transition-colors ${statusFilter === status ? 'border-tsi-gold bg-tsi-gold text-charcoal' : 'border-paper/30 text-paper/75 hover:border-paper'}`}
+                >
+                  {status === 'all' ? t.products.all : status === 'available' ? t.products.available : t.products.preorder}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="mr-1 font-tech text-[10px] uppercase tracking-label text-paper/50">{t.products.filterCategory}</span>
+            <button
+              type="button"
+              onClick={() => setCategoryFilter('all')}
+              aria-pressed={categoryFilter === 'all'}
+              className={`rounded-full border px-3 py-1.5 font-tech text-[10px] uppercase tracking-label transition-colors ${categoryFilter === 'all' ? 'border-tsi-green bg-tsi-green text-white' : 'border-paper/30 text-paper/75 hover:border-paper'}`}
+            >
+              {t.products.all}
+            </button>
+            {t.categories.items.map((category) => (
+              <button
+                key={category.id}
+                type="button"
+                onClick={() => setCategoryFilter(category.id)}
+                aria-pressed={categoryFilter === category.id}
+                className={`rounded-full border px-3 py-1.5 font-tech text-[10px] uppercase tracking-label transition-colors ${categoryFilter === category.id ? 'border-tsi-green bg-tsi-green text-white' : 'border-paper/30 text-paper/75 hover:border-paper'}`}
+              >
+                {categoryLabel(category.id)}
+              </button>
+            ))}
+            <span className="ml-auto font-tech text-[10px] uppercase tracking-label text-paper/50">
+              {filteredProducts.length} {t.products.resultsLabel}
+            </span>
+          </div>
         </div>
+
+        {filteredProducts.length > 0 ? (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredProducts.map((p, i) => (
+              <ProductCard key={p.id} product={p} onOpen={setSelected} delay={(i % 3) * 80} />
+            ))}
+          </div>
+        ) : (
+          <div className="border border-paper/25 px-6 py-12 text-center">
+            <p className="font-display text-xl font-bold text-paper">{t.products.noResults}</p>
+            <button
+              type="button"
+              onClick={() => { setQuery(''); setStatusFilter('all'); setCategoryFilter('all'); }}
+              className="mt-4 font-tech text-[10px] uppercase tracking-label text-tsi-gold underline underline-offset-4"
+            >
+              {t.products.clearFilters}
+            </button>
+          </div>
+        )}
       </div>
       <ProductDialog product={selected} onClose={() => setSelected(null)} />
     </section>

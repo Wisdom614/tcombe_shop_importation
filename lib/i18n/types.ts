@@ -6,6 +6,7 @@ export type Product = {
   model: string;
   image: string;
   alt: { fr: string; en: string };
+  category: 'smartphones' | 'ordinateurs' | 'accessoires' | 'electronique';
   price: number;
   status: 'available' | 'preorder';
   tag: 'new' | 'hot' | null;
@@ -71,6 +72,13 @@ export type Dictionary = {
     view: string;
     ctaOrder: string;
     ctaPreorder: string;
+    searchPlaceholder: string;
+    filterStatus: string;
+    filterCategory: string;
+    all: string;
+    noResults: string;
+    clearFilters: string;
+    resultsLabel: string;
     items: Product[];
   };
   sourcing: {

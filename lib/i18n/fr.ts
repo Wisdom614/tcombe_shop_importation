@@ -121,11 +121,19 @@ export const fr: Dictionary = {
     view: 'Voir le produit',
     ctaOrder: 'Commander sur WhatsApp',
     ctaPreorder: 'Précommander sur WhatsApp',
+    searchPlaceholder: 'Rechercher un produit ou une marque',
+    filterStatus: 'Statut',
+    filterCategory: 'Catégorie',
+    all: 'Tous',
+    noResults: 'Aucun produit ne correspond à votre recherche.',
+    clearFilters: 'Réinitialiser les filtres',
+    resultsLabel: 'produits affichés',
     items: [
       {
         id: 'p1',
         brand: 'Samsung',
         model: 'Galaxy S24 Ultra',
+        category: 'smartphones',
         image:
           'https://images.pexels.com/photos/27062307/pexels-photo-27062307.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
         alt: {
@@ -140,6 +148,7 @@ export const fr: Dictionary = {
         id: 'p2',
         brand: 'Apple',
         model: 'MacBook Air M3',
+        category: 'ordinateurs',
         image:
           'https://images.pexels.com/photos/4884111/pexels-photo-4884111.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
         alt: {
@@ -154,6 +163,7 @@ export const fr: Dictionary = {
         id: 'p3',
         brand: 'Apple',
         model: 'AirPods Pro (2ᵉ gén.)',
+        category: 'accessoires',
         image:
           'https://images.pexels.com/photos/3825517/pexels-photo-3825517.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
         alt: {
@@ -168,6 +178,7 @@ export const fr: Dictionary = {
         id: 'p4',
         brand: 'Xiaomi',
         model: 'Redmi Note 13 Pro',
+        category: 'smartphones',
         image:
           'https://images.pexels.com/photos/256198/pexels-photo-256198.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
         alt: {
@@ -182,6 +193,7 @@ export const fr: Dictionary = {
         id: 'p5',
         brand: 'DJI',
         model: 'Mini 4K',
+        category: 'electronique',
         image:
           'https://images.pexels.com/photos/9216597/pexels-photo-9216597.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
         alt: {
@@ -196,6 +208,7 @@ export const fr: Dictionary = {
         id: 'p6',
         brand: 'JBL',
         model: 'Charge 5',
+        category: 'electronique',
         image:
           'https://images.pexels.com/photos/776101/pexels-photo-776101.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
         alt: {
