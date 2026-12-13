@@ -13,7 +13,7 @@ export function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section id="accueil" className="relative overflow-hidden pt-24 md:pt-28 pb-10 md:pb-16">
+    <section id="accueil" className="relative overflow-hidden pt-20 md:pt-24 pb-8 md:pb-12">
       {/* faint oversized background typography */}
       <span
         aria-hidden
@@ -23,7 +23,7 @@ export function Hero() {
       </span>
 
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-4">
           {/* copy — asymmetric left column */}
           <div className="lg:col-span-5 relative z-10">
             <Reveal>
@@ -33,7 +33,7 @@ export function Hero() {
               </p>
             </Reveal>
             <Reveal delay={90}>
-              <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-[3.3rem] xl:text-[3.9rem] leading-[1.04] tracking-tightest font-extrabold text-charcoal max-w-[16ch]">
+              <h1 className="mt-5 max-w-[17ch] font-display text-4xl leading-[1.04] tracking-tightest font-extrabold text-charcoal sm:text-5xl lg:text-[3.05rem] xl:text-[3.55rem]">
                 <span className="block">{t.hero.titleTop}</span>
                 <span className="block text-tsi-green underline decoration-tsi-gold decoration-4 underline-offset-8">
                   {t.hero.titleBottom}
