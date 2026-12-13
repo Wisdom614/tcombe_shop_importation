@@ -18,7 +18,7 @@ export function Hero() {
   const { t } = useLanguage();
 
   return (
-    <section id="accueil" className="relative overflow-hidden pt-24 md:pt-32 pb-12 md:pb-20">
+    <section id="accueil" className="relative overflow-hidden pt-20 md:pt-24 pb-8 md:pb-12">
       {/* faint oversized background typography */}
       <span
         aria-hidden
@@ -28,7 +28,7 @@ export function Hero() {
       </span>
 
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-4">
           {/* copy — asymmetric left column */}
           <div className="lg:col-span-5 relative z-10">
             <Reveal>
@@ -38,7 +38,7 @@ export function Hero() {
               </p>
             </Reveal>
             <Reveal delay={90}>
-              <h1 className="mt-5 font-display text-4xl sm:text-5xl lg:text-[3.3rem] xl:text-[3.9rem] leading-[1.04] tracking-tightest font-extrabold text-charcoal max-w-[16ch]">
+              <h1 className="mt-5 max-w-[17ch] font-display text-4xl leading-[1.04] tracking-tightest font-extrabold text-charcoal sm:text-5xl lg:text-[3.05rem] xl:text-[3.55rem]">
                 <span className="block">{t.hero.titleTop}</span>
                 <span className="block text-tsi-green underline decoration-tsi-gold decoration-4 underline-offset-8">
                   {t.hero.titleBottom}
@@ -82,15 +82,15 @@ export function Hero() {
           {/* composition — right column collage */}
           <div className="lg:col-span-7 relative">
             <Reveal delay={140} className="relative">
-              <div className="relative lg:pl-10 lg:pr-2">
+              <div className="relative lg:-mt-4 lg:pl-4 lg:pr-2">
                 {/* main product photo */}
-                <div className="relative w-full lg:w-[72%] rotate-[-1.5deg]">
+                <div className="relative w-full sm:w-[84%] lg:w-[68%] rotate-[-1.5deg]">
                   <div className="group overflow-hidden border-2 border-charcoal bg-charcoal shadow-[10px_10px_0_0_#171717]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={HERO_IMAGE_MAIN}
                       alt={t.hero.mediaMainAlt}
-                      className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      className="aspect-[4/2.8] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                       loading="eager"
                     />
                   </div>
@@ -128,7 +128,7 @@ export function Hero() {
                 </div>
 
                 {/* route map card overlapping bottom right */}
-                <div className="relative mt-20 lg:-mt-4 ml-auto w-full sm:w-[86%] lg:w-[68%] rotate-[1.6deg] bg-paper border-2 border-charcoal shadow-[8px_8px_0_0_#16834A]">
+                <div className="relative mt-16 sm:mt-14 lg:-mt-10 ml-auto w-full sm:w-[82%] lg:w-[66%] rotate-[1.6deg] bg-paper border-2 border-charcoal shadow-[8px_8px_0_0_#16834A]">
                   <div className="flex items-center justify-between border-b-2 border-charcoal px-4 py-2">
                     <span className="font-tech text-[9px] md:text-[10px] tracking-label uppercase text-charcoal-muted">
                       {t.hero.planeLabel}
