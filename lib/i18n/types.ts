@@ -69,6 +69,7 @@ export type Dictionary = {
     hotTag: string;
     newTag: string;
     view: string;
+    ctaWhatsapp: string;
     items: Product[];
   };
   sourcing: {

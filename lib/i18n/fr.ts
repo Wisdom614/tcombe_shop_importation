@@ -119,6 +119,7 @@ export const fr: Dictionary = {
     hotTag: 'Populaire',
     newTag: 'Nouveau',
     view: 'Voir le produit',
+    ctaWhatsapp: 'Précommander sur WhatsApp',
     items: [
       {
         id: 'p1',
