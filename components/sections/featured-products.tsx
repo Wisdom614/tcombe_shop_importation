@@ -5,7 +5,7 @@ import { ArrowRight, MessageCircle, X } from 'lucide-react';
 import { SectionHeader } from '@/components/ui/section-header';
 import { Reveal } from '@/components/ui/reveal';
 import { useLanguage } from '@/lib/i18n/language-provider';
-import { waLink } from '@/lib/site';
+import { formatFcfa, waLink } from '@/lib/site';
 import type { Product } from '@/lib/i18n/types';
 
 const focusRing =
@@ -36,7 +36,8 @@ function ProductCard({
   delay: number;
 }) {
   const { t } = useLanguage();
-  const msg = `Bonjour TSI, je souhaite précommander : ${product.brand} ${product.model}. Pouvez-vous m'envoyer un devis ?`;
+  const isPreorder = product.status === 'preorder';
+  const msg = `Bonjour TSI, je souhaite ${isPreorder ? 'précommander' : 'commander'} : ${product.brand} ${product.model}. Pouvez-vous me confirmer le prix et la disponibilité ?`;
 
   return (
     <Reveal delay={delay}>
@@ -75,14 +76,17 @@ function ProductCard({
                 {product.model}
               </h3>
             </div>
-            <span className="shrink-0 border border-charcoal/25 px-2 py-1 font-tech text-[9px] tracking-label uppercase text-charcoal/70">
-              {t.products.preorder}
+            <span className={`shrink-0 border px-2 py-1 font-tech text-[9px] tracking-label uppercase ${isPreorder ? 'border-tsi-gold text-charcoal' : 'border-tsi-green text-tsi-green-deep'}`}>
+              {isPreorder ? t.products.preorder : t.products.available}
             </span>
           </div>
 
-          <div className="mt-4 flex items-center justify-between border-t border-charcoal/10 pt-3">
-            <span className="font-tech text-sm font-bold tracking-wide text-charcoal">
-              {product.onQuote ? t.products.onQuote : product.price}
+          <div className="mt-4 flex items-end justify-between border-t border-charcoal/10 pt-3">
+            <span className="font-tech text-[9px] tracking-label uppercase text-charcoal-muted">
+              {t.products.priceLabel}
+            </span>
+            <span className="font-display text-lg font-extrabold tracking-tight text-charcoal">
+              {formatFcfa(product.price)}
             </span>
           </div>
 
@@ -93,7 +97,7 @@ function ProductCard({
             className={`mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-tsi-green px-5 py-3 text-sm font-bold text-white shadow-[4px_4px_0_0_#171717] transition-all duration-200 hover:bg-tsi-green-deep hover:shadow-[2px_2px_0_0_#171717] hover:translate-x-[2px] hover:translate-y-[2px] active:scale-[0.98] ${focusRing}`}
           >
             <MessageCircle className="h-4 w-4" />
-            {t.products.ctaWhatsapp}
+            {isPreorder ? t.products.ctaPreorder : t.products.ctaOrder}
           </a>
           <button
             type="button"
@@ -131,14 +135,16 @@ function ProductDialog({
   }, [product, onClose]);
 
   if (!product) return null;
-  const msg = `Bonjour TSI, je souhaite précommander : ${product.brand} ${product.model}. Pouvez-vous m'envoyer un devis ?`;
+  const isPreorder = product.status === 'preorder';
+  const statusLabel = isPreorder ? t.productDialog.preorder : t.productDialog.available;
+  const msg = `Bonjour TSI, je souhaite ${isPreorder ? 'précommander' : 'commander'} : ${product.brand} ${product.model}. Pouvez-vous me confirmer le prix et la disponibilité ?`;
 
   return (
     <div
       className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-charcoal/70 backdrop-blur-sm p-0 sm:p-6"
       role="dialog"
       aria-modal="true"
-      aria-label={`${t.products.preorder} — ${product.brand} ${product.model}`}
+      aria-label={`${statusLabel} — ${product.brand} ${product.model}`}
       onClick={onClose}
     >
       <div
@@ -163,7 +169,7 @@ function ProductDialog({
           <div className="absolute left-4 top-4 flex gap-2">
             <Tag kind={product.tag === 'new' ? 'new' : 'hot'} />
             <span className="border border-paper/60 bg-charcoal/50 px-2.5 py-1 font-tech text-[9px] font-bold tracking-label uppercase text-paper backdrop-blur-sm">
-              {t.products.preorder}
+              {statusLabel}
             </span>
           </div>
         </div>
@@ -178,16 +184,18 @@ function ProductDialog({
 
           <div className="mt-4 flex items-center justify-between border-y-2 border-charcoal py-3">
             <span className="font-tech text-[10px] tracking-label uppercase text-charcoal-muted">
-              {t.products.preorder}
+              {t.products.priceLabel}
             </span>
             <span className="font-display text-lg font-extrabold text-charcoal">
-              {product.onQuote ? t.productDialog.onQuote : product.price}
+              {formatFcfa(product.price)}
             </span>
           </div>
 
-          <p className="mt-4 text-sm leading-relaxed text-charcoal-muted">{t.productDialog.lead}</p>
+          <p className="mt-4 text-sm leading-relaxed text-charcoal-muted">
+            {isPreorder ? t.productDialog.preorderLead : t.productDialog.availableLead}
+          </p>
           <p className="mt-2 text-xs leading-relaxed text-charcoal-muted/80 border-l-2 border-tsi-gold pl-3">
-            {t.productDialog.note}
+            {isPreorder ? t.productDialog.preorderNote : t.productDialog.availableNote}
           </p>
 
           <a
@@ -197,7 +205,7 @@ function ProductDialog({
             className={`mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-tsi-green px-6 py-4 text-sm font-bold text-white shadow-[5px_5px_0_0_#171717] transition-all duration-200 hover:bg-tsi-green-deep hover:shadow-[2px_2px_0_0_#171717] hover:translate-x-[3px] hover:translate-y-[3px] active:scale-[0.98] ${focusRing}`}
           >
             <MessageCircle className="h-4 w-4" />
-            {t.products.ctaWhatsapp}
+            {isPreorder ? t.products.ctaPreorder : t.products.ctaOrder}
           </a>
         </div>
       </div>

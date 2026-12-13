@@ -6,8 +6,8 @@ export type Product = {
   model: string;
   image: string;
   alt: { fr: string; en: string };
-  price: string;
-  onQuote: boolean;
+  price: number;
+  status: 'available' | 'preorder';
   tag: 'new' | 'hot' | null;
 };
 
@@ -63,13 +63,14 @@ export type Dictionary = {
     index: string;
     title: string;
     lead: string;
-    onQuote: string;
+    available: string;
     preorder: string;
-    preorderTag: string;
+    priceLabel: string;
     hotTag: string;
     newTag: string;
     view: string;
-    ctaWhatsapp: string;
+    ctaOrder: string;
+    ctaPreorder: string;
     items: Product[];
   };
   sourcing: {
@@ -124,11 +125,12 @@ export type Dictionary = {
     whatsapp: string;
   };
   productDialog: {
+    available: string;
     preorder: string;
-    onQuote: string;
     close: string;
-    note: string;
-    lead: string;
-    pricePlaceholder: string;
+    availableLead: string;
+    preorderLead: string;
+    availableNote: string;
+    preorderNote: string;
   };
 };

@@ -112,14 +112,15 @@ export const en: Dictionary = {
   products: {
     index: '02 — Selection',
     title: 'Selected today, imported tomorrow.',
-    lead: 'Sample products we can source for you. Every item is confirmed by quotation before ordering.',
-    onQuote: 'On quote',
+    lead: 'A selection of products with prices displayed in FCFA. The amounts shown are illustrative for the current selection.',
+    available: 'Available',
     preorder: 'Pre-order',
-    preorderTag: 'Pre-order',
+    priceLabel: 'Listed price',
     hotTag: 'Popular',
     newTag: 'New',
     view: 'View product',
-    ctaWhatsapp: 'Pre-order on WhatsApp',
+    ctaOrder: 'Order on WhatsApp',
+    ctaPreorder: 'Pre-order on WhatsApp',
     items: [
       {
         id: 'p1',
@@ -131,8 +132,8 @@ export const en: Dictionary = {
           fr: 'Smartphone au fini cuir sur fond sombre',
           en: 'Leather-finish smartphone on a dark surface',
         },
-        price: 'On quote',
-        onQuote: true,
+        price: 650000,
+        status: 'available',
         tag: 'hot',
       },
       {
@@ -145,8 +146,8 @@ export const en: Dictionary = {
           fr: 'Ordinateur portable moderne sur surface claire',
           en: 'Modern laptop on a light surface',
         },
-        price: 'On quote',
-        onQuote: true,
+        price: 750000,
+        status: 'preorder',
         tag: null,
       },
       {
@@ -159,8 +160,8 @@ export const en: Dictionary = {
           fr: 'Écouteurs sans fil avec boîtier de charge',
           en: 'Wireless earbuds with charging case',
         },
-        price: 'On quote',
-        onQuote: true,
+        price: 110000,
+        status: 'available',
         tag: 'new',
       },
       {
@@ -173,8 +174,8 @@ export const en: Dictionary = {
           fr: 'Smartphone au fini chromé élégant',
           en: 'Elegant chrome-finish smartphone',
         },
-        price: 'On quote',
-        onQuote: true,
+        price: 150000,
+        status: 'available',
         tag: null,
       },
       {
@@ -187,8 +188,8 @@ export const en: Dictionary = {
           fr: 'Drone compact posé sur surface sombre',
           en: 'Compact drone resting on a dark surface',
         },
-        price: 'On quote',
-        onQuote: true,
+        price: 350000,
+        status: 'preorder',
         tag: null,
       },
       {
@@ -201,8 +202,8 @@ export const en: Dictionary = {
           fr: 'Enceinte et équipement audio dans un salon',
           en: 'Speaker and audio gear in a living room',
         },
-        price: 'On quote',
-        onQuote: true,
+        price: 85000,
+        status: 'available',
         tag: 'hot',
       },
     ],
@@ -302,7 +303,7 @@ export const en: Dictionary = {
       {
         question: 'How do I find out the final price?',
         answer:
-          'The final price is given in the quotation, after availability is confirmed. Some products show “On quote” until confirmation.',
+          'Catalogue products display their price in FCFA. For a pre-order, we confirm availability and the final terms with you before confirmation.'
       },
     ],
   },
@@ -337,11 +338,12 @@ export const en: Dictionary = {
     whatsapp: 'Write on WhatsApp',
   },
   productDialog: {
+    available: 'Available',
     preorder: 'Pre-order',
-    onQuote: 'On quote',
     close: 'Close',
-    note: 'Price and availability confirmed by quotation before ordering. Deposit agreed individually.',
-    lead: 'Confirm this product on WhatsApp — we\u2019ll reply with a final quotation.',
-    pricePlaceholder: 'Indicative price — to be confirmed by quotation',
+    availableLead: 'Message us on WhatsApp to confirm availability, collection or delivery.',
+    preorderLead: 'Confirm this product on WhatsApp — we\u2019ll reply with the pre-order terms.',
+    availableNote: 'The listed price is illustrative for the current selection. Availability and delivery terms are to be confirmed.',
+    preorderNote: 'The listed price is illustrative for the current selection. Deposit and balance are agreed individually.',
   },
 };

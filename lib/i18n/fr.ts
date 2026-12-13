@@ -112,14 +112,15 @@ export const fr: Dictionary = {
   products: {
     index: '02 — Sélection',
     title: 'Une sélection d\u2013hui, importée demain.',
-    lead: 'Exemples de produits que nous pouvons sourcer pour vous. Chaque article est confirmé par devis avant commande.',
-    onQuote: 'Sur devis',
+    lead: 'Une sélection de produits avec leurs prix affichés en FCFA. Les montants présentés ici sont indicatifs pour la sélection actuelle.',
+    available: 'Disponible',
     preorder: 'Précommande',
-    preorderTag: 'Précommande',
+    priceLabel: 'Prix affiché',
     hotTag: 'Populaire',
     newTag: 'Nouveau',
     view: 'Voir le produit',
-    ctaWhatsapp: 'Précommander sur WhatsApp',
+    ctaOrder: 'Commander sur WhatsApp',
+    ctaPreorder: 'Précommander sur WhatsApp',
     items: [
       {
         id: 'p1',
@@ -131,8 +132,8 @@ export const fr: Dictionary = {
           fr: 'Smartphone au fini cuir sur fond sombre',
           en: 'Leather-finish smartphone on a dark surface',
         },
-        price: 'Sur devis',
-        onQuote: true,
+        price: 650000,
+        status: 'available',
         tag: 'hot',
       },
       {
@@ -145,8 +146,8 @@ export const fr: Dictionary = {
           fr: 'Ordinateur portable moderne sur surface claire',
           en: 'Modern laptop on a light surface',
         },
-        price: 'Sur devis',
-        onQuote: true,
+        price: 750000,
+        status: 'preorder',
         tag: null,
       },
       {
@@ -159,8 +160,8 @@ export const fr: Dictionary = {
           fr: 'Écouteurs sans fil avec boîtier de charge',
           en: 'Wireless earbuds with charging case',
         },
-        price: 'Sur devis',
-        onQuote: true,
+        price: 110000,
+        status: 'available',
         tag: 'new',
       },
       {
@@ -173,8 +174,8 @@ export const fr: Dictionary = {
           fr: 'Smartphone au fini chromé élégant',
           en: 'Elegant chrome-finish smartphone',
         },
-        price: 'Sur devis',
-        onQuote: true,
+        price: 150000,
+        status: 'available',
         tag: null,
       },
       {
@@ -187,8 +188,8 @@ export const fr: Dictionary = {
           fr: 'Drone compact posé sur surface sombre',
           en: 'Compact drone resting on a dark surface',
         },
-        price: 'Sur devis',
-        onQuote: true,
+        price: 350000,
+        status: 'preorder',
         tag: null,
       },
       {
@@ -201,8 +202,8 @@ export const fr: Dictionary = {
           fr: 'Enceinte et équipement audio dans un salon',
           en: 'Speaker and audio gear in a living room',
         },
-        price: 'Sur devis',
-        onQuote: true,
+        price: 85000,
+        status: 'available',
         tag: 'hot',
       },
     ],
@@ -302,7 +303,7 @@ export const fr: Dictionary = {
       {
         question: 'Comment connaître le prix final ?',
         answer:
-          'Le prix final est donné dans le devis, après confirmation de la disponibilité du produit. Certains produits affichent « Sur devis » tant qu\u2019il n\u2019y a pas eu de confirmation.',
+          'Les produits du catalogue affichent leur prix en FCFA. Pour une précommande, nous confirmons la disponibilité et les modalités finales avec vous avant validation.'
       },
     ],
   },
@@ -337,11 +338,12 @@ export const fr: Dictionary = {
     whatsapp: 'Écrire sur WhatsApp',
   },
   productDialog: {
-    preorder: 'Précommander',
-    onQuote: 'Sur devis',
+    available: 'Disponible',
+    preorder: 'Précommande',
     close: 'Fermer',
-    note: 'Prix et disponibilité confirmés par devis avant commande. Acompte convenu individuellement.',
-    lead: 'Confirmez ce produit sur WhatsApp — nous vous répondons avec un devis final.',
-    pricePlaceholder: 'Prix indicatif — à confirmer par devis',
+    availableLead: 'Écrivez-nous sur WhatsApp pour confirmer la disponibilité, le retrait ou la livraison.',
+    preorderLead: 'Confirmez ce produit sur WhatsApp — nous vous répondons avec les modalités de précommande.',
+    availableNote: 'Le prix affiché est indicatif pour la sélection actuelle. La disponibilité et les modalités de livraison sont à confirmer.',
+    preorderNote: 'Le prix affiché est indicatif pour la sélection actuelle. Acompte et solde convenus individuellement.',
   },
 };
